@@ -53,8 +53,11 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
   Future<void> _onSearchSubmitted(String value) async {
     final query = value.trim();
     if (query.isEmpty) {
-      setState(() => _searchResults = []);
-      return ;
+      setState(() {
+        _searchResults = [];
+        _loading = false;
+      });
+      return;
     }
     setState(() => _loading = true);
     final service = GeocodingService();
@@ -62,11 +65,13 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
     setState(() {
       _searchResults = results;
       _loading = false;
+      _errorMessage =
+          results.isEmpty ? "City not found" : null;
     });
     if (results.length == 1) {  selectCity(results.first);  }
   }
     
-  void _selectCity(City city) {
+  void selectCity(City city) {
     setState(() {
       _selectedCity = city;
       _latitude = city.latitude;
@@ -88,6 +93,7 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 			setState(() {
         _latitude = null;
         _longitude = null;
+        _selectedCity = null;
 				_errorMessage = "Location services disabled";
 			});
 			return ;
@@ -98,6 +104,7 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 			setState(() {
         _latitude = null;
         _longitude = null;
+        _selectedCity = null;
 				_errorMessage = permission == LocationPermission.deniedForever ? "Location permission permanently denied" : "Location permission denied";
 			});
 			return ;
@@ -156,7 +163,10 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 										),
 										IconButton(icon: const Icon(Icons.close_outlined, color: lightBackColor),
 											onPressed: () {
-												setState(() { _searchController.clear();  });
+												setState(() {
+                          _searchController.clear();
+                          _searchResults = [];
+                        });
 											}
 										),
 									]
@@ -165,7 +175,7 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 							border: InputBorder.none,
 							contentPadding: EdgeInsets.symmetric(horizontal: 16,),
 						),
-						onSubmitted: _onSearchSubmitted,
+						onChanged: _onSearchSubmitted,
 					),
 				),
 				actions: [
@@ -178,33 +188,62 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
 
 			// ==================== CUERPO CENTRAL (Body) ====================
 			body: Container(
-				decoration: const BoxDecoration(
-					image: DecorationImage(image: AssetImage('lib/theme/background.png'),
-					fit: BoxFit.cover,
-					opacity: 0.27,
-					)
-				),
-				child: SafeArea(
-				child: Column(
-					children: [
-						Expanded(
-							child: PageView(
-								controller: _pageController,
-								onPageChanged: (index) {
-									setState(() {
-										_currentIndex = index;
-									});
-								},
-								children: [
-								Center(child: buildScreenDisplay(_errorMessage, "Currently", _latitude, _longitude)),
-								Center(child: buildScreenDisplay(_errorMessage, "Today", _latitude, _longitude)),
-								Center(child: buildScreenDisplay(_errorMessage, "Weekly", _latitude, _longitude)),
-								],
-							),
-						),
-					],
-				),
-			),),
+          decoration: const BoxDecoration(
+            image: DecorationImage(image: AssetImage('lib/theme/background.png'),
+            fit: BoxFit.cover,
+            opacity: 0.27,
+            )
+        ),
+        child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Column(
+            children: [
+
+              if (_loading)
+                const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: CircularProgressIndicator(),
+                ),
+
+              if (_searchResults.isNotEmpty)
+                SizedBox(
+                  height: constraints.maxHeight * 0.25,
+                  child: ListView.builder(
+                    itemCount: _searchResults.length,
+                    itemBuilder: (context, index) {
+                      final city = _searchResults[index];
+
+                      return ListTile(
+                        title: Text(city.name),
+                        subtitle: Text(
+                          "${city.region ?? ''}, ${city.country}",
+                        ),
+                        onTap: () => selectCity(city),
+                      );
+                    },
+                  ),
+                ),
+
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  onPageChanged: (index) {
+                    setState(() {
+                      _currentIndex = index;
+                    });
+                  },
+                  children: [
+                    Center(child: buildScreenDisplay(_errorMessage, "Currently", _selectedCity)),
+                    Center(child: buildScreenDisplay(_errorMessage, "Today", _selectedCity)),
+                    Center(child: buildScreenDisplay(_errorMessage, "Weekly", _selectedCity)),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+      ),
 
 			// ==================== BARRA DE NAVEGACIÓN (Bottom Bar) ====================
 

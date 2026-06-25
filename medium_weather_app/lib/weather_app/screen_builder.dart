@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'city.dart';
 
 Widget buildScreenDisplay(
   String? errorMessage,
   String tabName,
-  double? latitude,
-  double? longitude,
+  City? selectedCity
 ) {
   if (errorMessage != null) {
     return Text(
@@ -14,16 +14,22 @@ Widget buildScreenDisplay(
     );
   }
 
-  if (latitude != null && longitude != null) {
-    String  lat = latitude.toStringAsFixed(4);
-    String  lon = longitude.toStringAsFixed(4);
+  if (selectedCity != null) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(tabName, style: bodyTextStyle),
         const SizedBox(height: 20),
-        Text("Latitude: $lat"),
-        Text("Longitude: $lon"),
+        Text(selectedCity.name),
+        Text(selectedCity.region ?? ""),
+        Text(selectedCity.country),
+        const SizedBox(height: 20),
+        Text(
+          "Latitude: ${selectedCity.latitude.toStringAsFixed(4)}",
+        ),
+        Text(
+          "Longitude: ${selectedCity.longitude.toStringAsFixed(4)}",
+        ),
       ],
     );
   }
