@@ -79,12 +79,12 @@ class WeatherData {
   // --- DICCIONARIO DE ICONOS (CÓDIGO -> DIBUJO) ---
   // Lo mismo, pero para elegir qué dibujito poner en pantalla.
   static IconData getWeatherIcon(int code) {
-    if (code == 0) return Icons.wb_sunny;
+    if (code == 0) return Icons.wb_sunny_outlined;
     if (code <= 3) return Icons.wb_cloudy_outlined;
-    if (code <= 48) return Icons.wb_cloudy;
-    if (code <= 67) return Icons.umbrella;
-    if (code <= 86) return Icons.ac_unit;
-    return Icons.thunderstorm;
+    if (code <= 48) return Icons.wb_cloudy_outlined;
+    if (code <= 67) return Icons.umbrella_outlined;
+    if (code <= 86) return Icons.ac_unit_outlined;
+    return Icons.thunderstorm_outlined;
   }
 }
 

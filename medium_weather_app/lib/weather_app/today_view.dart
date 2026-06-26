@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 // 'intl' es una librería para manejar fechas de forma fácil (como el formato 24h).
 import 'package:intl/intl.dart';
 import 'weather_data.dart';
+import 'package:medium_weather_app/theme/app_theme.dart';
 
 class TodayView extends StatelessWidget {
   final String locationName;
@@ -68,13 +69,13 @@ class TodayView extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min, // Que ocupe el mínimo espacio posible.
                       children: [
                         Icon(WeatherData.getWeatherIcon(hour.weatherCode),
-                            color: Colors.blueAccent),
+                            color: secondaryCorporativeColor),
                         const SizedBox(width: 10),
                         Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            const Icon(Icons.air, size: 16, color: Colors.grey),
+                            const Icon(Icons.air_outlined, size: 16, color: lightBackColor),
                             Text("${hour.windSpeed.toInt()} km/h",
                                 style: const TextStyle(fontSize: 10)),
                           ],

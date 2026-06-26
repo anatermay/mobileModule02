@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'weather_data.dart';
+import 'package:medium_weather_app/theme/app_theme.dart';
 
 class WeeklyView extends StatelessWidget {
   final String locationName;
@@ -58,7 +59,7 @@ class WeeklyView extends StatelessWidget {
                                 isToday ? "Today" : DateFormat('EEEE').format(day.date),
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: isToday ? Colors.blue : Colors.white,
+                                  color: isToday ? secondaryCorporativeColor : Colors.white,
                                 ),
                               ),
                               Text(
@@ -75,7 +76,7 @@ class WeeklyView extends StatelessWidget {
                           child: Row(
                             children: [
                               Icon(WeatherData.getWeatherIcon(day.weatherCode),
-                                  color: Colors.blueAccent),
+                                  color: secondaryCorporativeColor),
                               const SizedBox(width: 8),
                               Flexible(
                                 child: Text(

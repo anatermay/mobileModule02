@@ -17,6 +17,7 @@ import 'currently_view.dart';
 import 'today_view.dart';
 import 'weekly_view.dart';
 import 'weather_data.dart'; // El formato de los datos.
+import '../theme/app_theme.dart';
 
 class WeatherHomeScreen extends StatefulWidget {
   const WeatherHomeScreen({super.key});
@@ -174,7 +175,14 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
     return Scaffold(
       // Barra superior con el buscador.
       appBar: _buildAppBar(),
-      body: SafeArea(
+      body: Container(
+				decoration: const BoxDecoration(
+					image: DecorationImage(image: AssetImage('lib/theme/background.png'),
+					fit: BoxFit.cover,
+					opacity: 0.27,
+					)
+				),
+        child: SafeArea(
         // 'Stack' permite poner cosas unas encima de otras (como capas).
         // Aquí ponemos el contenido de fondo y la lista de sugerencias encima.
         child: Stack(
@@ -183,7 +191,7 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
             if (_suggestions.isNotEmpty) _buildSuggestionsList(), // La lista desplegable de búsqueda.
           ],
         ),
-      ),
+      ),),
       // Menú inferior para cambiar entre "Ahora", "Hoy" y "Semana".
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
@@ -197,9 +205,9 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
           );
         },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.sunny), label: "Currently"),
-          BottomNavigationBarItem(icon: Icon(Icons.today), label: "Today"),
-          BottomNavigationBarItem(icon: Icon(Icons.calendar_month), label: "Weekly"),
+          BottomNavigationBarItem(icon: Icon(Icons.wb_sunny_outlined), label: "Currently"),
+          BottomNavigationBarItem(icon: Icon(Icons.today_outlined), label: "Today"),
+          BottomNavigationBarItem(icon: Icon(Icons.calendar_month_outlined), label: "Weekly"),
         ],
       ),
     );
@@ -210,15 +218,15 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
     return AppBar(
       title: TextField(
         controller: _searchController,
-        style: const TextStyle(color: Colors.white),
+        style: const TextStyle(color: lightBackColor),
         decoration: InputDecoration(
           hintText: "Search Location...",
-          hintStyle: const TextStyle(color: Colors.white60),
-          prefixIcon: const Icon(Icons.search, color: Colors.white),
+          hintStyle: const TextStyle(color: lightBackColor),
+          prefixIcon: const Icon(Icons.search_outlined, color: lightBackColor),
           // Si hay texto, mostramos una 'X' para borrarlo rápido.
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(
-                  icon: const Icon(Icons.clear, color: Colors.white),
+                  icon: const Icon(Icons.clear_outlined, color: lightBackColor),
                   onPressed: () {
                     _searchController.clear();
                     setState(() => _suggestions = []);
@@ -243,7 +251,7 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
       actions: [
         // Botón para usar el GPS.
         IconButton(
-          icon: const Icon(Icons.my_location),
+          icon: const Icon(Icons.my_location_outlined),
           onPressed: _getCurrentLocation,
         ),
       ],
