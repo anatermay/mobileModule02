@@ -195,6 +195,10 @@ class _WeatherHomeScreenState extends State<WeatherHomeScreen> {
       // Menú inferior para cambiar entre "Ahora", "Hoy" y "Semana".
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
+        selectedItemColor: secondaryCorporativeColor,
+        unselectedItemColor: lightBackColor,
+        selectedIconTheme: IconThemeData(size: 30),
+        selectedLabelStyle: TextStyle(fontWeight: FontWeight.bold,),
         onTap: (index) {
           setState(() => _currentIndex = index);
           // Al pulsar en el menú, animamos el cambio de página.

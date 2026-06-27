@@ -30,3 +30,17 @@ class AppTheme {
     scaffoldBackgroundColor: darkBackColor,
   );
 }
+
+// ==================== BOTTOM THEME ====================
+
+BottomNavigationBarThemeData bottomTheme()  {
+  return BottomNavigationBarThemeData(
+    backgroundColor: darkBackColor,
+    selectedItemColor: secondaryCorporativeColor,
+    unselectedItemColor: Colors.grey,
+    selectedIconTheme: IconThemeData(size: 30),
+    selectedLabelStyle: TextStyle(
+      fontWeight: FontWeight.bold,
+    ),
+  );
+}
